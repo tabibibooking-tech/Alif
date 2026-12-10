@@ -27,4 +27,4 @@ No recorded audio is shipped. Pronunciation uses the device's Arabic speech
 voice through the Web Speech API. If a device has no Arabic voice, the pages
 still work without sound.
 
-Published with GitHub Pages at https://tabibibooking-tech.github.io/alif/
+Published with GitHub Pages at https://tabibibooking-tech.github.io/Alif/
