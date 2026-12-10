@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The 60-second intro to Arabic | Alif</title>
+<meta name="description" content="A one-minute animated introduction to Arabic: the first letter, how vowels work, and five words you can use today. Plays in the page with sound.">
+<link rel="canonical" href="https://tabibibooking-tech.github.io/alif/intro.html">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html"><span class="mark" aria-hidden="true">ا</span><span>Alif</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="alphabet.html">Alphabet</a>
+      <a href="words.html">50 words</a>
+      <a href="games.html">Games</a>
+      <a href="phrases.html">Egyptian</a>
+      <a href="intro.html">Intro</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" style="padding-bottom:20px">
+    <p class="kicker">Start here</p>
+    <h1>Arabic in sixty seconds</h1>
+    <p class="lede">Nine slides: where the writing starts, how a dot changes a letter, and five words you can use today. Press play and it runs on its own.</p>
+  </section>
+
+  <section class="block" style="padding-top:6px">
+    <div class="player" id="player">
+      <div class="stage" id="stage"></div>
+      <div class="dots" id="dots"></div>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="controls">
+        <button id="play" type="button">▶ Play</button>
+        <button id="prev" type="button">◀ Back</button>
+        <button id="next" type="button">Next ▶</button>
+        <button id="mute" type="button">Sound on</button>
+        <span class="count" id="count">1 / 9</span>
+      </div>
+    </div>
+
+    <div class="note-box" style="margin-top:22px">
+      <b>What you are hearing.</b> The sound comes from the Arabic voice built into your device. If your browser has no Arabic voice installed, the slides still work and you lose only the audio.
+    </div>
+
+    <div class="cta" style="margin-top:26px">
+      <a class="btn" href="alphabet.html">Now learn the letters</a>
+      <a class="btn ghost" href="words.html">Jump to the 50 words</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Alif · a free Arabic learning site · Emoji artwork from <a href="https://github.com/jdecked/twemoji" rel="noopener">Twemoji</a> (CC-BY 4.0)</span>
+    <span><a href="index.html">Home</a> · <a href="alphabet.html">Alphabet</a> · <a href="words.html">Words</a></span>
+  </div>
+</footer>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  const X = window.KALX;
+  const slides = [
+    {ar:'ا', en:'alif — the first letter', sub:'Arabic runs right to left. This is where it starts.'},
+    {ar:'ب', en:'ba', sub:'One dot below the same shape, and you have a new letter.'},
+    {ar:'بَ بِ بُ', en:'ba · bi · bu', sub:'The little marks above and below carry the vowels.'},
+    {ar:'مَرْحَبًا', en:'marhaban — hello', sub:'The first word most learners use.'},
+    {ar:'شُكْرًا', en:'shukran — thank you', sub:'Say it and you will get a smile back.'},
+    {ar:'مَاء', en:'maa — water', sub:'Three letters, one syllable.'},
+    {ar:'كِتَاب', en:'kitaab — book', sub:'Every letter here has a shape it takes inside a word.'},
+    {ar:'صَدِيق', en:'sadeeq — friend', sub:'A word worth learning early.'},
+    {ar:'ا', en:'Start at alif', sub:'Twenty-eight letters and fifty words are waiting for you.'}
+  ];
+  const stage = document.getElementById('stage'), bar = document.getElementById('bar'), count = document.getElementById('count'),
+        playBtn = document.getElementById('play'), muteBtn = document.getElementById('mute');
+  const DUR = 6200;
+  let i = 0, playing = false, timer = null, startAt = 0, raf = null, muted = false;
+
+  slides.forEach((s, k) => {
+    const d = document.createElement('div');
+    d.className = 'slide' + (k === 0 ? ' on' : '');
+    d.innerHTML = '<div class="inner"><div class="ar">' + s.ar + '</div><div class="en">' + s.en + '</div><div class="sub">' + s.sub + '</div></div>';
+    stage.appendChild(d);
+  });
+  const els = [...stage.children];
+  const dots = document.getElementById('dots');
+  slides.forEach((_,k)=>{ const d=document.createElement('i'); if(k===0) d.className='on'; dots.appendChild(d); });
+  const dotEls = [...dots.children];
+
+  function show(k, speakIt){
+    i = (k + els.length) % els.length;
+    els.forEach((e, n) => e.classList.toggle('on', n === i));
+    dotEls.forEach((d, n) => d.classList.toggle('on', n === i));
+    count.textContent = (i + 1) + ' / ' + els.length;
+    if (speakIt && !muted) X.speak(slides[i].ar, {lang:'ar-SA', rate:0.8});
+    startAt = performance.now();
+    bar.style.width = '0%';
+  }
+  function tick(t){
+    if (!playing) return;
+    const p = Math.min(1, (t - startAt) / DUR);
+    bar.style.width = (p * 100).toFixed(1) + '%';
+    if (p >= 1) { if (i === els.length - 1) { stop(); return; } show(i + 1, true); }
+    raf = requestAnimationFrame(tick);
+  }
+  function start(){
+    playing = true; playBtn.textContent = '❚❚ Pause';
+    show(i, true);
+    raf = requestAnimationFrame(tick);
+  }
+  function stop(){ playing = false; playBtn.textContent = '▶ Play'; cancelAnimationFrame(raf); }
+  playBtn.addEventListener('click', () => playing ? stop() : start());
+  document.getElementById('next').addEventListener('click', () => { const was = playing; stop(); show(i + 1, true); if (was) start(); });
+  document.getElementById('prev').addEventListener('click', () => { const was = playing; stop(); show(i - 1, true); if (was) start(); });
+  muteBtn.addEventListener('click', () => {
+    muted = !muted;
+    muteBtn.textContent = muted ? 'Sound off' : 'Sound on';
+    if (muted && window.speechSynthesis) window.speechSynthesis.cancel();
+  });
+  show(0, false);
+})();
+</script>
+</body>
+</html>

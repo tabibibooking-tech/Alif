@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The 28 Arabic letters — names, sounds and shapes | Alif</title>
+<meta name="description" content="All 28 Arabic letters with their names, sounds, the four shapes each letter takes in a word, an example word, pronunciation and a tracing pad. Free, no sign-up.">
+<link rel="canonical" href="https://tabibibooking-tech.github.io/alif/alphabet.html">
+<meta name="theme-color" content="#fbf6ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html"><span class="mark" aria-hidden="true">ا</span><span>Alif</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="alphabet.html">Alphabet</a>
+      <a href="words.html">50 words</a>
+      <a href="games.html">Games</a>
+      <a href="phrases.html">Egyptian</a>
+      <a href="intro.html">Intro</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" style="padding-bottom:18px">
+    <p class="kicker">Lesson one</p>
+    <h1>The 28 letters</h1>
+    <p class="lede">Arabic is written right to left, and most letters change shape depending on where they sit in a word. Tap a letter to hear it, see its four shapes, and trace it.</p>
+  </section>
+
+  <section class="block" style="padding-top:8px">
+    <div class="letter-grid" id="grid" role="group" aria-label="Arabic letters"></div>
+
+    <div class="panel" id="panel" aria-live="polite">
+      <div style="display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start">
+        <div>
+          <p class="hero-letter ar" id="p-glyph">ا</p>
+          <button class="btn small" id="p-speak" type="button">🔊 Hear the letter</button>
+        </div>
+        <div style="flex:1;min-width:260px">
+          <h2 style="margin:0 0 4px" id="p-name">alif</h2>
+          <p style="margin:0;color:var(--ink-soft)" id="p-sound">long "aa"</p>
+          <div class="meta">
+            <div><span>Written as</span><b id="p-tr">alif</b></div>
+            <div><span>Joins the next letter?</span><b id="p-join">No</b></div>
+            <div><span>Example</span><b id="p-ex" class="ar" style="font-size:24px"></b></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub">The four shapes</h3>
+      <div class="forms" id="p-forms"></div>
+      <p style="font-size:13.5px;color:var(--ink-mute);margin:10px 0 0">Alone · at the start · in the middle · at the end of a word.</p>
+
+      <h3 class="sub">Trace it</h3>
+      <p style="font-size:14px;color:var(--ink-soft);margin:0 0 10px">Use a finger or the mouse. The faint letter underneath is the guide.</p>
+      <div class="trace-wrap">
+        <div class="guide" id="trace-guide" aria-hidden="true">ا</div>
+        <canvas id="trace" width="900" height="560"></canvas>
+      </div>
+      <button class="btn ghost small" id="trace-clear" type="button" style="margin-top:10px">Clear</button>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><div><h2>Two things worth knowing now</h2></div></div>
+    <div class="grid c2">
+      <div class="card">
+        <h3>Six letters never join the next one</h3>
+        <p>ا د ذ ر ز و — after these, the next letter starts a fresh shape. That is why a word like <span class="ar" style="font-size:22px">بَاب</span> looks broken in the middle: it is meant to.</p>
+      </div>
+      <div class="card">
+        <h3>The short vowels are marks, not letters</h3>
+        <p>Small strokes above and below a letter carry the vowels: <span class="ar" style="font-size:22px">بَ بِ بُ</span> are ba, bi, bu. Children's books and this site print them; newspapers drop them. <a href="games.html#vowels">Try the vowel lab</a></p>
+      </div>
+    </div>
+    <div class="cta" style="margin-top:26px">
+      <a class="btn" href="words.html">Next: your first 50 words</a>
+      <a class="btn ghost" href="games.html">Practise the letters in a game</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Alif · a free Arabic learning site · Emoji artwork from <a href="https://github.com/jdecked/twemoji" rel="noopener">Twemoji</a> (CC-BY 4.0)</span>
+    <span><a href="index.html">Home</a> · <a href="words.html">Words</a> · <a href="games.html">Games</a></span>
+  </div>
+</footer>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  const K = window.KAL, L = K.letters, X = window.KALX;
+  const grid = document.getElementById('grid');
+  const p = {
+    glyph: document.getElementById('p-glyph'), name: document.getElementById('p-name'),
+    sound: document.getElementById('p-sound'), tr: document.getElementById('p-tr'),
+    join: document.getElementById('p-join'), ex: document.getElementById('p-ex'),
+    forms: document.getElementById('p-forms'), guide: document.getElementById('trace-guide')
+  };
+  let current = 0;
+
+  L.forEach((l, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    b.dataset.i = i;
+    b.innerHTML = '<span class="glyph">' + l.c + '</span><span class="lbl">' + l.tr + '</span>';
+    b.addEventListener('click', () => select(i, true));
+    grid.appendChild(b);
+  });
+
+  function select(i, say) {
+    current = i;
+    const l = L[i];
+    grid.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.i == i ? 'true' : 'false'));
+    p.glyph.textContent = l.c;
+    p.name.textContent = l.name;
+    p.sound.textContent = l.snd;
+    p.tr.textContent = l.tr;
+    p.join.textContent = l.join ? 'Yes' : 'No, it never joins';
+    p.ex.innerHTML = X.emojiBox(l.ex.e) + ' <span class="ar" style="font-size:26px">' + l.ex.ar + '</span> <span style="font-size:14px;color:var(--ink-mute)">' + l.ex.tr + ' — ' + l.ex.en + '</span>';
+    p.forms.innerHTML = l.forms.map(f => '<span>' + f + '</span>').join('');
+    p.guide.textContent = l.c;
+    clearTrace();
+    if (say) X.speak(l.ex.ar, {lang:'ar-SA'});
+  }
+
+  document.getElementById('p-speak').addEventListener('click', () => {
+    X.speak(L[current].ex.ar, {lang:'ar-SA'});
+  });
+
+  /* tracing */
+  const cv = document.getElementById('trace'), ctx = cv.getContext('2d');
+  function fit() {
+    const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+    ctx.scale(dpr, dpr); ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#0e6b4f';
+  }
+  function clearTrace() { ctx.clearRect(0, 0, cv.width, cv.height); }
+  let drawing = false;
+  function pos(e) {
+    const r = cv.getBoundingClientRect();
+    const t = e.touches ? e.touches[0] : e;
+    return {x: t.clientX - r.left, y: t.clientY - r.top};
+  }
+  cv.addEventListener('pointerdown', e => { drawing = true; const q = pos(e); ctx.beginPath(); ctx.moveTo(q.x, q.y); cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { if (!drawing) return; const q = pos(e); ctx.lineTo(q.x, q.y); ctx.stroke(); });
+  ['pointerup','pointerleave','pointercancel'].forEach(ev => cv.addEventListener(ev, () => { drawing = false; }));
+  document.getElementById('trace-clear').addEventListener('click', clearTrace);
+  window.addEventListener('resize', () => { fit(); clearTrace(); });
+
+  fit();
+  const hash = decodeURIComponent((location.hash || '').replace('#',''));
+  const idx = L.findIndex(l => l.c === hash);
+  select(idx >= 0 ? idx : 0, false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ten Egyptian Arabic phrases for daily life | Alif</title>
+<meta name="description" content="Ten Egyptian Arabic phrases you actually use in Cairo: how much is this, where is the bathroom, I don't understand, let's go. With pronunciation and when to say each one.">
+<link rel="canonical" href="https://tabibibooking-tech.github.io/alif/phrases.html">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html"><span class="mark" aria-hidden="true">ا</span><span>Alif</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="alphabet.html">Alphabet</a>
+      <a href="words.html">50 words</a>
+      <a href="games.html">Games</a>
+      <a href="phrases.html">Egyptian</a>
+      <a href="intro.html">Intro</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" style="padding-bottom:22px">
+    <p class="kicker">Bonus lesson</p>
+    <h1>Ten phrases for the street</h1>
+    <p class="lede">Everything above is Modern Standard Arabic, the language of books, news and writing. This page is Egyptian Arabic, what people actually say in Cairo. Learn these ten and you can get through a day.</p>
+  </section>
+
+  <section class="block" style="padding-top:10px">
+    <div class="phrase-list" id="list"></div>
+    <div class="note-box">
+      <b>One thing to know.</b> Egyptian Arabic drops most of the short vowels printed on this site, so the spoken word is shorter than the written one. Say it the way the transliteration reads, not letter by letter.
+    </div>
+    <div class="cta" style="margin-top:30px">
+      <a class="btn" href="words.html">Back to the 50 words</a>
+      <a class="btn ghost" href="games.html">Try the games</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Alif · a free Arabic learning site · Emoji artwork from <a href="https://github.com/jdecked/twemoji" rel="noopener">Twemoji</a> (CC-BY 4.0)</span>
+    <span><a href="index.html">Home</a> · <a href="words.html">Words</a> · <a href="games.html">Games</a></span>
+  </div>
+</footer>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  const K = window.KAL, X = window.KALX, list = document.getElementById('list');
+  K.phrases.forEach(p => {
+    const d = document.createElement('div');
+    d.className = 'phrase';
+    d.innerHTML = '<div><div class="ar">' + p.ar + '</div><div class="tr">' + p.tr + '</div>' +
+                  '<div class="en">' + p.en + '</div>' + (p.note ? '<div class="note">' + p.note + '</div>' : '') + '</div>' +
+                  '<button class="speak" type="button" aria-label="Hear this phrase">🔊</button>';
+    d.querySelector('.speak').addEventListener('click', () => X.speak(p.ar, {lang:'ar-EG'}));
+    list.appendChild(d);
+  });
+})();
+</script>
+</body>
+</html>

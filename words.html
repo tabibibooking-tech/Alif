@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your first 50 Arabic words, with pictures | Alif</title>
+<meta name="description" content="Fifty everyday Arabic words with a picture, the Arabic script, how to say it and what it means. Tap to hear each word, mark the ones you know, and keep a count.">
+<link rel="canonical" href="https://tabibibooking-tech.github.io/alif/words.html">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html"><span class="mark" aria-hidden="true">ا</span><span>Alif</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="alphabet.html">Alphabet</a>
+      <a href="words.html">50 words</a>
+      <a href="games.html">Games</a>
+      <a href="phrases.html">Egyptian</a>
+      <a href="intro.html">Intro</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" style="padding-bottom:22px">
+    <p class="kicker">Lesson two</p>
+    <h1>The first 50 words</h1>
+    <p class="lede">Tap a card to hear the word. When you can say it without looking, mark it known. The count on the home page follows you, and the games start asking about these words.</p>
+    <div class="strip" data-progress style="margin-top:26px">
+      <span>Words learned <b data-count>0 / 50</b></span>
+      <span class="meter" aria-hidden="true"><i></i></span>
+      <span>Day streak <b data-streak>0</b></span>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:10px">
+    <div class="chips" id="chips" role="group" aria-label="Filter words"></div>
+    <div class="word-grid" id="grid"></div>
+    <p class="note-box" id="empty" hidden>Nothing here yet. Pick another group.</p>
+    <div class="cta" style="margin-top:30px">
+      <a class="btn" href="games.html">Practise these in the games</a>
+      <a class="btn ghost" href="alphabet.html">Back to the letters</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Alif · a free Arabic learning site · Emoji artwork from <a href="https://github.com/jdecked/twemoji" rel="noopener">Twemoji</a> (CC-BY 4.0)</span>
+    <span><a href="index.html">Home</a> · <a href="alphabet.html">Alphabet</a> · <a href="games.html">Games</a></span>
+  </div>
+</footer>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  const K = window.KAL, X = window.KALX;
+  const cats = [['all','All 50'],['basics','Basics'],['food','Food & drink'],['people','People'],['home','Home'],['places','Places'],['actions','Actions']];
+  const chips = document.getElementById('chips'), grid = document.getElementById('grid'), empty = document.getElementById('empty');
+  let filter = 'all';
+
+  cats.forEach(([k,label],i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = label;
+    b.setAttribute('aria-pressed', i===0 ? 'true':'false');
+    b.addEventListener('click', () => {
+      filter = k;
+      chips.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true':'false'));
+      draw();
+    });
+    chips.appendChild(b);
+  });
+
+  function draw(){
+    grid.innerHTML = '';
+    const learned = X.learnedSet();
+    const list = K.words.filter(w => filter === 'all' || w.cat === filter);
+    empty.hidden = list.length > 0;
+    list.forEach(w => {
+      const d = document.createElement('div');
+      d.className = 'word';
+      d.setAttribute('role','button');
+      d.tabIndex = 0;
+      d.dataset.learned = learned.has(w.ar) ? '1' : '0';
+      d.innerHTML = '<button class="mark" type="button" aria-label="Mark as known" aria-pressed="' + (learned.has(w.ar) ? 'true':'false') + '">✓</button>' +
+                    X.emojiBox(w.e) +
+                    '<span class="ar">' + w.ar + '</span>' +
+                    '<span class="tr">' + w.tr + '</span>' +
+                    '<span class="en">' + w.en + '</span>';
+      const speak = () => X.speak(w.ar, {lang:'ar-SA'});
+      d.addEventListener('click', speak);
+      d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); speak(); } });
+      d.querySelector('.mark').addEventListener('click', e => {
+        e.stopPropagation();
+        const on = d.dataset.learned !== '1';
+        X.markLearned(w.ar, on);
+        d.dataset.learned = on ? '1' : '0';
+        e.currentTarget.setAttribute('aria-pressed', on ? 'true':'false');
+        X.renderProgress();
+      });
+      grid.appendChild(d);
+    });
+  }
+  draw();
+})();
+</script>
+</body>
+</html>

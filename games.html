@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three Arabic games: match, listen and pick, vowel lab | Alif</title>
+<meta name="description" content="Practise Arabic with three short games: match a word to its picture, hear a word and pick it out, and build syllables in the vowel lab. Free, no sign-up.">
+<link rel="canonical" href="https://tabibibooking-tech.github.io/alif/games.html">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html"><span class="mark" aria-hidden="true">ا</span><span>Alif</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="alphabet.html">Alphabet</a>
+      <a href="words.html">50 words</a>
+      <a href="games.html">Games</a>
+      <a href="phrases.html">Egyptian</a>
+      <a href="intro.html">Intro</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" style="padding-bottom:14px">
+    <p class="kicker">Practice</p>
+    <h1>Three short games</h1>
+    <p class="lede">Nothing is timed and nothing is scored against you. Each round uses words from the fifty, so play the word list first if this is your first visit.</p>
+  </section>
+
+  <section class="block" style="padding-top:8px">
+    <div class="block-head"><div><span class="num">01 — Match</span><h2>Word to picture</h2><p>Tap an Arabic word, then tap the picture it belongs to.</p></div></div>
+    <div class="game">
+      <div class="game-top">
+        <div class="score"><span>Pairs found</span> <b id="m-score">0 / 5</b></div>
+        <button class="btn ghost small" id="m-new" type="button">New round</button>
+      </div>
+      <div class="match-grid" id="m-grid"></div>
+      <div class="feedback" id="m-fb" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><div><span class="num">02 — Listen</span><h2>Hear it, then pick it</h2><p>Press play, listen to the word, and tap the picture that matches.</p></div></div>
+    <div class="game">
+      <div class="game-top">
+        <div class="score"><span>Right</span> <b id="l-score">0</b> <span>· Round</span> <b id="l-round">1</b></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn small" id="l-play" type="button">🔊 Play the word</button>
+          <button class="btn ghost small" id="l-skip" type="button">Skip</button>
+        </div>
+      </div>
+      <div class="match-grid" id="l-grid"></div>
+      <div class="feedback" id="l-fb" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="block" id="vowels">
+    <div class="block-head"><div><span class="num">03 — Build</span><h2>The vowel lab</h2><p>Arabic short vowels are marks, not letters. Pick a letter and a mark, and listen to what the pair sounds like.</p></div></div>
+    <div class="lab">
+      <div class="lab-out">
+        <div class="big" id="lab-big">بَ</div>
+        <div class="tr" id="lab-tr">ba</div>
+        <button class="btn small" id="lab-play" type="button" style="margin-top:18px">🔊 Hear it</button>
+      </div>
+      <div>
+        <div class="chips" id="lab-letters" role="group" aria-label="Choose a letter" style="margin-bottom:14px"></div>
+        <div class="vow-list" id="lab-vowels" role="group" aria-label="Choose a vowel mark"></div>
+        
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Alif · a free Arabic learning site · Emoji artwork from <a href="https://github.com/jdecked/twemoji" rel="noopener">Twemoji</a> (CC-BY 4.0)</span>
+    <span><a href="index.html">Home</a> · <a href="words.html">Words</a> · <a href="alphabet.html">Alphabet</a></span>
+  </div>
+</footer>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  const K = window.KAL, X = window.KALX;
+  const pick = (a, n) => { const c = a.slice(); const out = []; while (out.length < n && c.length) out.push(c.splice(Math.floor(Math.random()*c.length),1)[0]); return out; };
+
+  /* ---------- 1. match ---------- */
+  const mGrid = document.getElementById('m-grid'), mScore = document.getElementById('m-score'), mFb = document.getElementById('m-fb');
+  let mSel = null, mFound = 0;
+  function newMatch(){
+    mGrid.innerHTML = ''; mSel = null; mFound = 0; mScore.textContent = '0 / 5'; mFb.textContent = ''; mFb.className = 'feedback';
+    const set = pick(K.words, 5);
+    const tiles = [];
+    set.forEach((w, i) => {
+      tiles.push({type:'word', id:i, w});
+      tiles.push({type:'pic', id:i, w});
+    });
+    tiles.sort(() => Math.random() - 0.5);
+    tiles.forEach(t => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tile';
+      b.dataset.id = t.id; b.dataset.type = t.type;
+      b.innerHTML = t.type === 'word'
+        ? '<span class="ar">' + t.w.ar + '</span>'
+        : X.emojiBox(t.w.e) + '<span class="sr">' + t.w.en + '</span>';
+      b.addEventListener('click', () => {
+        if (b.dataset.state === 'ok') return;
+        if (t.type === 'word') { X.speak(t.w.ar, {lang:'ar-SA'}); }
+        if (!mSel) {
+          mSel = b; b.dataset.state = 'sel';
+          if (t.type === 'pic') mFb.textContent = '';
+          return;
+        }
+        if (mSel === b) { b.dataset.state = ''; mSel = null; return; }
+        const same = mSel.dataset.id === b.dataset.id && mSel.dataset.type !== b.dataset.type;
+        if (same) {
+          mSel.dataset.state = 'ok'; b.dataset.state = 'ok';
+          mFound++; mScore.textContent = mFound + ' / 5';
+          mSel = null;
+          mFb.className = 'feedback ok';
+          mFb.textContent = mFound === 5 ? 'Round done. Every pair found.' : 'Right. Keep going.';
+          if (mFound === 5) setTimeout(newMatch, 1400);
+        } else {
+          const a = mSel, c = b;
+          c.dataset.state = 'bad'; a.dataset.state = 'bad';
+          mFb.className = 'feedback bad';
+          mFb.textContent = 'Not that one. Try again.';
+          setTimeout(() => { a.dataset.state = ''; c.dataset.state = ''; }, 420);
+          mSel = null;
+        }
+      });
+      mGrid.appendChild(b);
+    });
+  }
+  document.getElementById('m-new').addEventListener('click', newMatch);
+
+  /* ---------- 2. listen ---------- */
+  const lGrid = document.getElementById('l-grid'), lFb = document.getElementById('l-fb'), lScore = document.getElementById('l-score'), lRound = document.getElementById('l-round');
+  let lTarget = null, lRight = 0, lRounds = 0;
+  function newListen(){
+    lRounds++; lRound.textContent = lRounds;
+    lGrid.innerHTML = ''; lFb.textContent = ''; lFb.className = 'feedback';
+    const set = pick(K.words, 4);
+    lTarget = set[Math.floor(Math.random()*4)];
+    set.forEach(w => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'tile';
+      b.innerHTML = X.emojiBox(w.e) + '<span class="sr">' + w.en + '</span>';
+      b.addEventListener('click', () => {
+        if (w === lTarget) {
+          lRight++; lScore.textContent = lRight;
+          lFb.className = 'feedback ok';
+          lFb.textContent = 'Yes: ' + lTarget.ar + ' — ' + lTarget.en + '.';
+          X.speak(lTarget.ar, {lang:'ar-SA'});
+          setTimeout(newListen, 1300);
+        } else {
+          lFb.className = 'feedback bad';
+          lFb.textContent = 'Not this one. Listen again.';
+          X.speak(lTarget.ar, {lang:'ar-SA'});
+        }
+      });
+      lGrid.appendChild(b);
+    });
+    X.speak(lTarget.ar, {lang:'ar-SA'});
+  }
+  document.getElementById('l-play').addEventListener('click', () => lTarget && X.speak(lTarget.ar, {lang:'ar-SA'}));
+  document.getElementById('l-skip').addEventListener('click', newListen);
+
+  /* ---------- 3. vowel lab ---------- */
+  const letters = ['ب','ت','م','ن','ك','س','ل','د'];
+  let labL = 'ب', labV = K.vowels[0];
+  const big = document.getElementById('lab-big'), trEl = document.getElementById('lab-tr'),
+        note = document.getElementById('lab-note'), lEls = document.getElementById('lab-letters'), vEls = document.getElementById('lab-vowels');
+  const trMap = {b:'b',t:'t',m:'m',n:'n',k:'k',s:'s',l:'l',d:'d'};
+  const vowelSound = {'fatha':'a','kasra':'i','damma':'u','sukun':'','shadda':null};
+
+  letters.forEach((c, i) => {
+    const b = document.createElement('button');
+    b.type='button'; b.textContent = c; b.className = 'ar';
+    b.style.fontSize = '24px'; b.style.fontFamily = 'var(--ar-display)'; b.style.minWidth = '52px';
+    b.setAttribute('aria-pressed', i===0 ? 'true':'false');
+    b.addEventListener('click', () => {
+      labL = c;
+      lEls.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x===b?'true':'false'));
+      drawLab();
+    });
+    lEls.appendChild(b);
+  });
+
+  K.vowels.forEach((v, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'vow';
+    b.setAttribute('aria-pressed', i===0 ? 'true':'false');
+    b.innerHTML = '<span class="g">' + v.on + '</span><span><b>' + v.name + '</b><small>' + v.note + '</small></span>';
+    b.addEventListener('click', () => {
+      labV = v;
+      vEls.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x===b?'true':'false'));
+      drawLab();
+    });
+    vEls.appendChild(b);
+  });
+
+  function drawLab(){
+    const letter = labL, base = trMap[letter] || letter;
+    let txt, spoken;
+    if (labV.name === 'shadda') { txt = letter + labV.mark; spoken = letter + ' ' + letter; trEl.textContent = base + base; }
+    else if (labV.name === 'sukun') { txt = letter + labV.mark; spoken = letter; trEl.textContent = base; }
+    else { txt = letter + labV.mark; spoken = letter + vowelSound[labV.name]; trEl.textContent = base + vowelSound[labV.name]; }
+    big.textContent = txt;
+    note.textContent = labV.note;
+    X.speak(spoken, {lang:'ar-SA', rate:0.7});
+  }
+  document.getElementById('lab-play').addEventListener('click', () => drawLab());
+
+  newMatch(); newListen();
+  /* first lab render without sound until interaction */
+  big.textContent = 'بَ'; trEl.textContent = 'ba'; note.textContent = K.vowels[0].note;
+  if (location.hash === '#vowels') document.getElementById('vowels').scrollIntoView();
+})();
+</script>
+</body>
+</html>
