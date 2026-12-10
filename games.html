@@ -178,7 +178,7 @@
   const letters = ['ب','ت','م','ن','ك','س','ل','د'];
   let labL = 'ب', labV = K.vowels[0];
   const big = document.getElementById('lab-big'), trEl = document.getElementById('lab-tr'),
-        note = document.getElementById('lab-note'), lEls = document.getElementById('lab-letters'), vEls = document.getElementById('lab-vowels');
+        lEls = document.getElementById('lab-letters'), vEls = document.getElementById('lab-vowels');
   const trMap = {b:'b',t:'t',m:'m',n:'n',k:'k',s:'s',l:'l',d:'d'};
   const vowelSound = {'fatha':'a','kasra':'i','damma':'u','sukun':'','shadda':null};
 
@@ -215,14 +215,13 @@
     else if (labV.name === 'sukun') { txt = letter + labV.mark; spoken = letter; trEl.textContent = base; }
     else { txt = letter + labV.mark; spoken = letter + vowelSound[labV.name]; trEl.textContent = base + vowelSound[labV.name]; }
     big.textContent = txt;
-    note.textContent = labV.note;
     X.speak(spoken, {lang:'ar-SA', rate:0.7});
   }
   document.getElementById('lab-play').addEventListener('click', () => drawLab());
 
   newMatch(); newListen();
   /* first lab render without sound until interaction */
-  big.textContent = 'بَ'; trEl.textContent = 'ba'; note.textContent = K.vowels[0].note;
+  big.textContent = 'بَ'; trEl.textContent = 'ba';
   if (location.hash === '#vowels') document.getElementById('vowels').scrollIntoView();
 })();
 </script>
