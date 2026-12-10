@@ -102,7 +102,7 @@ window.KAL = (function () {
     {ar:'يَلَّا', tr:'yalla', en:"Let's go", note:'The most-used word in Egypt.'},
     {ar:'فِين الْحَمَّام؟', tr:'feen el-hammaam?', en:'Where is the bathroom?', note:'Swap the last word for any place.'},
     {ar:'أَنَا مِش فَاهِم', tr:'ana mesh faahem', en:"I don't understand", note:'To a woman: ana mesh fahma.'},
-    {ar:'تَكَلَّم بِبُطْء', tr:'kallimni bebot', en:'Speak slowly, please', note:'Two words: kallimni (speak to me) + bebot (slowly).'}
+    {ar:'كَلِّمْنِي بِبُطْء', tr:'kallimni bebot', en:'Speak to me slowly, please', note:'kallimni (speak to me) + bebot (slowly).'}
   ];
 
   return {letters, words, vowels, phrases};
