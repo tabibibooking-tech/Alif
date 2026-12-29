@@ -17,7 +17,8 @@
       'wa.me': 'whatsapp', 'whatsapp.com': 'whatsapp', 'api.whatsapp.com': 'whatsapp', 'web.whatsapp.com': 'whatsapp',
       't.me': 'telegram', 'telegram.me': 'telegram',
       'producthunt.com': 'producthunt', 'alternativeto.net': 'alternativeto',
-      'tabibibooking-tech.github.io': 'internal'
+      'tabibibooking-tech.github.io': 'internal',
+      'alifapp.pages.dev': 'internal'
     };
     var channel = known[host] || (host ? 'other' : 'direct');
     var img = new Image(1, 1);
