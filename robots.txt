@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://tabibibooking-tech.github.io/Alif/sitemap.xml
+
+Sitemap: https://alifapp.pages.dev/sitemap.xml
